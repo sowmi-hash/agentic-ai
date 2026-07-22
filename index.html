@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerAgent AI — Your AI-Powered Career Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- ======================== TOAST CONTAINER ======================== -->
+    <div id="toast-container"></div>
+
+    <!-- ======================== LANDING PAGE ======================== -->
+    <div id="page-landing" class="page active">
+      <!-- Sticky Nav -->
+      <nav id="landing-nav" class="landing-nav">
+        <div class="nav-inner">
+          <a href="#" class="nav-logo" onclick="showPage('landing'); return false;">
+            <span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span>
+          </a>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#hero" onclick="scrollToSection('hero')">Home</a></li>
+            <li><a href="#features" onclick="scrollToSection('features')">Features</a></li>
+            <li><a href="#companies" onclick="scrollToSection('companies')">Companies</a></li>
+            <li><a href="#testimonials" onclick="scrollToSection('testimonials')">Testimonials</a></li>
+            <li><a href="#faq" onclick="scrollToSection('faq')">FAQ</a></li>
+            <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button class="theme-toggle" onclick="toggleDarkMode()" title="Toggle theme">🌙</button>
+            <button class="btn-outline" onclick="showPage('login')">Login</button>
+            <button class="btn-gradient" onclick="showPage('login')">Get Started</button>
+            <button class="hamburger" onclick="toggleMobileNav()">☰</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <section id="hero" class="hero">
+        <div class="hero-bg">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <div class="grid-overlay"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">✨ Powered by AI · Trusted by 50,000+ Students</div>
+          <h1 class="hero-title">Your <span class="gradient-text">AI-Powered</span><br />Career Companion</h1>
+          <p class="hero-subtitle">Discover jobs, internships, hackathons, scholarships, and research funding — all matched to your skills with AI precision.</p>
+          <div class="hero-search">
+            <input type="text" id="hero-search-input" placeholder="Search for jobs, internships, hackathons..." onkeydown="if(event.key==='Enter') heroSearch()" />
+            <button class="btn-gradient btn-search" onclick="heroSearch()">Search</button>
+          </div>
+          <div class="hero-tags">
+            <span onclick="heroSearchTag('Software Engineer')">Software Engineer</span>
+            <span onclick="heroSearchTag('Data Scientist')">Data Scientist</span>
+            <span onclick="heroSearchTag('UX Designer')">UX Designer</span>
+            <span onclick="heroSearchTag('Internship')">Internship</span>
+            <span onclick="heroSearchTag('Hackathon')">Hackathon</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card glass">
+              <div class="stat-icon">💼</div>
+              <div class="stat-number" data-target="12500">0</div>
+              <div class="stat-label">Job Listings</div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-icon">🏢</div>
+              <div class="stat-number" data-target="850">0</div>
+              <div class="stat-label">Companies</div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-icon">🎓</div>
+              <div class="stat-number" data-target="50000">0</div>
+              <div class="stat-label">Students Placed</div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-icon">🏆</div>
+              <div class="stat-number" data-target="320">0</div>
+              <div class="stat-label">Hackathons</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="features-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">FEATURES</span>
+            <h2 class="section-title">Everything You Need to <span class="gradient-text">Land Your Dream Job</span></h2>
+            <p class="section-desc">AI-driven tools that give you the edge in your career journey.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card glass" onclick="showPage('student-dashboard')">
+              <div class="feature-icon" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">🎯</div>
+              <h3>AI Job Matching</h3>
+              <p>Our AI analyzes your skills and preferences to recommend the perfect opportunities with match scores.</p>
+            </div>
+            <div class="feature-card glass" onclick="showPage('resume')">
+              <div class="feature-icon" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">📄</div>
+              <h3>Resume Analyzer</h3>
+              <p>Upload your resume and get instant ATS scores, missing skills detection, and improvement suggestions.</p>
+            </div>
+            <div class="feature-card glass" onclick="openAIChat()">
+              <div class="feature-icon" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">🤖</div>
+              <h3>AI Career Assistant</h3>
+              <p>24/7 AI chatbot for career guidance, interview tips, resume feedback, and job recommendations.</p>
+            </div>
+            <div class="feature-card glass" onclick="showPage('search')">
+              <div class="feature-icon" style="background:linear-gradient(135deg,#10b981,#059669)">🔍</div>
+              <h3>Smart Search</h3>
+              <p>Filter through thousands of jobs, internships, hackathons, scholarships, and research funding.</p>
+            </div>
+            <div class="feature-card glass" onclick="showPage('student-dashboard')">
+              <div class="feature-icon" style="background:linear-gradient(135deg,#f59e0b,#f97316)">📊</div>
+              <h3>Placement Drives</h3>
+              <p>Stay updated with campus placement drives and never miss an opportunity.</p>
+            </div>
+            <div class="feature-card glass" onclick="showPage('student-dashboard')">
+              <div class="feature-icon" style="background:linear-gradient(135deg,#6366f1,#a855f7)">💰</div>
+              <h3>Scholarships & Funding</h3>
+              <p>Discover scholarships and research funding opportunities tailored to your profile.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trending Companies -->
+      <section id="companies" class="companies-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">PARTNERS</span>
+            <h2 class="section-title">Trending <span class="gradient-text">Companies</span></h2>
+            <p class="section-desc">Top employers hiring through CareerAgent AI.</p>
+          </div>
+          <div class="companies-grid" id="trending-companies"></div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="testimonials" class="testimonials-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">TESTIMONIALS</span>
+            <h2 class="section-title">What <span class="gradient-text">Students Say</span></h2>
+            <p class="section-desc">Real stories from students who landed their dream careers.</p>
+          </div>
+          <div class="testimonials-grid" id="testimonials-grid"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="faq-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">FAQ</span>
+            <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+          </div>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="contact-section">
+        <div class="container">
+          <div class="contact-wrapper glass">
+            <div class="contact-info">
+              <h2>Get in <span class="gradient-text">Touch</span></h2>
+              <p>Have questions? We'd love to hear from you.</p>
+              <div class="contact-item"><span class="ci-icon">📧</span> support@careeragent.ai</div>
+              <div class="contact-item"><span class="ci-icon">📞</span> +1 (800) 555-0199</div>
+              <div class="contact-item"><span class="ci-icon">📍</span> 500 Innovation Drive, San Francisco, CA</div>
+            </div>
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+              <input type="text" placeholder="Your Name" required />
+              <input type="email" placeholder="Your Email" required />
+              <input type="text" placeholder="Subject" required />
+              <textarea placeholder="Your Message" rows="5" required></textarea>
+              <button type="submit" class="btn-gradient">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="landing-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-col">
+              <h4 class="footer-logo"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></h4>
+              <p>Your AI-powered career companion. Find jobs, internships, and opportunities tailored to you.</p>
+              <div class="social-icons">
+                <a href="#" onclick="return false">𝕏</a>
+                <a href="#" onclick="return false">f</a>
+                <a href="#" onclick="return false">in</a>
+                <a href="#" onclick="return false">◉</a>
+              </div>
+            </div>
+            <div class="footer-col">
+              <h5>Product</h5>
+              <a href="#features" onclick="scrollToSection('features');return false">Features</a>
+              <a href="#" onclick="showPage('search');return false">Search</a>
+              <a href="#" onclick="showPage('resume');return false">Resume Analyzer</a>
+              <a href="#" onclick="openAIChat();return false">AI Assistant</a>
+            </div>
+            <div class="footer-col">
+              <h5>Company</h5>
+              <a href="#companies" onclick="scrollToSection('companies');return false">Partners</a>
+              <a href="#testimonials" onclick="scrollToSection('testimonials');return false">Testimonials</a>
+              <a href="#" onclick="showPage('contact');return false">Contact</a>
+              <a href="#faq" onclick="scrollToSection('faq');return false">FAQ</a>
+            </div>
+            <div class="footer-col">
+              <h5>Account</h5>
+              <a href="#" onclick="showPage('login');return false">Login</a>
+              <a href="#" onclick="showPage('login');return false">Sign Up</a>
+              <a href="#" onclick="showPage('profile');return false">Profile</a>
+              <a href="#" onclick="showPage('settings');return false">Settings</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2026 CareerAgent AI. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ======================== LOGIN PAGE ======================== -->
+    <div id="page-login" class="page">
+      <div class="auth-wrapper">
+        <div class="auth-bg">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+        </div>
+        <div class="auth-card glass">
+          <button class="back-link" onclick="showPage('landing')">← Back to Home</button>
+          <div class="auth-header">
+            <div class="auth-logo"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your dashboard</p>
+          </div>
+          <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchAuthTab('student')">Student</button>
+            <button class="auth-tab" onclick="switchAuthTab('admin')">Admin</button>
+            <button class="auth-tab" onclick="switchAuthTab('company')">Company</button>
+          </div>
+          <form class="auth-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="login-email" placeholder="you@example.com" required />
+              <span class="field-error" id="email-error"></span>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="password-wrap">
+                <input type="password" id="login-password" placeholder="Enter your password" required />
+                <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">👁</button>
+              </div>
+              <span class="field-error" id="password-error"></span>
+            </div>
+            <div class="form-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember-me" /> Remember Me
+              </label>
+              <a href="#" class="forgot-link" onclick="showForgotPassword();return false">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn-gradient btn-full">Sign In</button>
+            <div class="auth-divider"><span>or</span></div>
+            <button type="button" class="btn-outline btn-full" onclick="quickLogin()">Quick Demo Login</button>
+          </form>
+          <p class="auth-footer">Don't have an account? <a href="#" onclick="showPage('login');return false">Sign up free</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== DASHBOARD LAYOUT (shared) ======================== -->
+    <div id="page-student-dashboard" class="page dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+            <a href="#" class="nav-logo" onclick="showPage('landing');return false;"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></a>
+            <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">AS</div>
+            <div class="sidebar-user-info">
+              <strong>Alex Sharma</strong>
+              <span>Student</span>
+            </div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" class="active" onclick="navigateDashboard('student-dashboard','overview');return false;"><span>🏠</span> Overview</a>
+            <a href="#" onclick="navigateDashboard('student-dashboard','jobs');return false;"><span>💼</span> Jobs</a>
+            <a href="#" onclick="navigateDashboard('student-dashboard','internships');return false;"><span>🎓</span> Internships</a>
+            <a href="#" onclick="navigateDashboard('student-dashboard','hackathons');return false;"><span>🏆</span> Hackathons</a>
+            <a href="#" onclick="navigateDashboard('student-dashboard','scholarships');return false;"><span>💰</span> Scholarships</a>
+            <a href="#" onclick="navigateDashboard('student-dashboard','research');return false;"><span>🔬</span> Research Funding</a>
+            <a href="#" onclick="navigateDashboard('student-dashboard','drives');return false;"><span>📊</span> Placement Drives</a>
+            <a href="#" onclick="navigateDashboard('student-dashboard','saved');return false;"><span>🔖</span> Saved</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="showPage('profile');return false;"><span>👤</span> Profile</a>
+            <a href="#" onclick="showPage('resume');return false;"><span>📄</span> Resume Analyzer</a>
+            <a href="#" onclick="showPage('search');return false;"><span>🔍</span> Search</a>
+            <a href="#" onclick="showPage('settings');return false;"><span>⚙️</span> Settings</a>
+            <a href="#" onclick="showPage('contact');return false;"><span>📧</span> Contact</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="toggleDarkMode();return false;"><span id="sidebar-theme-icon">🌙</span> Dark Mode</a>
+            <a href="#" onclick="logout();return false;"><span>🚪</span> Logout</a>
+          </nav>
+        </aside>
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+        <div class="dashboard-main">
+          <header class="dashboard-header">
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="dashboard-search">
+              <input type="text" placeholder="Search opportunities..." onkeydown="if(event.key==='Enter') showPage('search')" />
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn" onclick="toggleNotifications()" title="Notifications">
+                🔔<span class="badge" id="notif-badge">3</span>
+              </button>
+              <button class="icon-btn" onclick="toggleDarkMode()" title="Theme">🌙</button>
+              <div class="header-avatar" onclick="showPage('profile')">AS</div>
+            </div>
+          </header>
+
+          <div class="dashboard-content">
+            <!-- Overview Tab -->
+            <div class="dash-tab active" id="tab-overview">
+              <div class="welcome-card glass">
+                <div class="welcome-text">
+                  <h1>Welcome back, Alex! 👋</h1>
+                  <p>You have <strong>12 new opportunities</strong> matched to your profile. Your AI match score average is <strong>87%</strong>.</p>
+                </div>
+                <div class="welcome-illustration">🎯</div>
+              </div>
+
+              <div class="dash-stats-row">
+                <div class="mini-stat glass"><div class="ms-icon">💼</div><div><strong>48</strong><span>Jobs</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon">🎓</div><div><strong>23</strong><span>Internships</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon">🏆</div><div><strong>8</strong><span>Hackathons</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon">💰</div><div><strong>15</strong><span>Scholarships</span></div></div>
+              </div>
+
+              <div class="section-header" style="text-align:left;margin-top:32px">
+                <h2 class="section-title" style="font-size:1.5rem">Latest <span class="gradient-text">Jobs</span></h2>
+              </div>
+              <div class="cards-grid" id="overview-jobs"></div>
+
+              <div class="section-header" style="text-align:left;margin-top:32px">
+                <h2 class="section-title" style="font-size:1.5rem">Featured <span class="gradient-text">Internships</span></h2>
+              </div>
+              <div class="cards-grid" id="overview-internships"></div>
+            </div>
+
+            <!-- Jobs Tab -->
+            <div class="dash-tab" id="tab-jobs">
+              <div class="section-header" style="text-align:left"><h2 class="section-title" style="font-size:1.5rem">Latest <span class="gradient-text">Jobs</span></h2></div>
+              <div class="cards-grid" id="all-jobs"></div>
+            </div>
+
+            <!-- Internships Tab -->
+            <div class="dash-tab" id="tab-internships">
+              <div class="section-header" style="text-align:left"><h2 class="section-title" style="font-size:1.5rem"><span class="gradient-text">Internships</span></h2></div>
+              <div class="cards-grid" id="all-internships"></div>
+            </div>
+
+            <!-- Hackathons Tab -->
+            <div class="dash-tab" id="tab-hackathons">
+              <div class="section-header" style="text-align:left"><h2 class="section-title" style="font-size:1.5rem"><span class="gradient-text">Hackathons</span></h2></div>
+              <div class="cards-grid" id="all-hackathons"></div>
+            </div>
+
+            <!-- Scholarships Tab -->
+            <div class="dash-tab" id="tab-scholarships">
+              <div class="section-header" style="text-align:left"><h2 class="section-title" style="font-size:1.5rem"><span class="gradient-text">Scholarships</span></h2></div>
+              <div class="cards-grid" id="all-scholarships"></div>
+            </div>
+
+            <!-- Research Funding Tab -->
+            <div class="dash-tab" id="tab-research">
+              <div class="section-header" style="text-align:left"><h2 class="section-title" style="font-size:1.5rem"><span class="gradient-text">Research Funding</span></h2></div>
+              <div class="cards-grid" id="all-research"></div>
+            </div>
+
+            <!-- Placement Drives Tab -->
+            <div class="dash-tab" id="tab-drives">
+              <div class="section-header" style="text-align:left"><h2 class="section-title" style="font-size:1.5rem"><span class="gradient-text">Placement Drives</span></h2></div>
+              <div class="cards-grid" id="all-drives"></div>
+            </div>
+
+            <!-- Saved Tab -->
+            <div class="dash-tab" id="tab-saved">
+              <div class="section-header" style="text-align:left"><h2 class="section-title" style="font-size:1.5rem"><span class="gradient-text">Saved Opportunities</span></h2></div>
+              <div class="cards-grid" id="saved-cards">
+                <div class="empty-state glass">
+                  <div style="font-size:3rem">🔖</div>
+                  <p>No saved opportunities yet. Click the bookmark icon on any card to save it here.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== ADMIN DASHBOARD ======================== -->
+    <div id="page-admin-dashboard" class="page dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="admin-sidebar">
+          <div class="sidebar-header">
+            <a href="#" class="nav-logo" onclick="showPage('landing');return false;"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></a>
+            <button class="sidebar-close" onclick="toggleSidebar('admin-sidebar')">✕</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="sidebar-avatar" style="background:linear-gradient(135deg,#ef4444,#f59e0b)">AD</div>
+            <div class="sidebar-user-info"><strong>Admin User</strong><span>Administrator</span></div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" class="active" onclick="navigateDashboard('admin-dashboard','admin-overview');return false;"><span>📊</span> Overview</a>
+            <a href="#" onclick="navigateDashboard('admin-dashboard','admin-jobs');return false;"><span>💼</span> Manage Jobs</a>
+            <a href="#" onclick="navigateDashboard('admin-dashboard','admin-notif');return false;"><span>🔔</span> Notifications</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="toggleDarkMode();return false;"><span>🌙</span> Dark Mode</a>
+            <a href="#" onclick="logout();return false;"><span>🚪</span> Logout</a>
+          </nav>
+        </aside>
+        <div class="sidebar-overlay" onclick="toggleSidebar('admin-sidebar')"></div>
+
+        <div class="dashboard-main">
+          <header class="dashboard-header">
+            <button class="menu-toggle" onclick="toggleSidebar('admin-sidebar')">☰</button>
+            <h2 class="page-title">Admin Dashboard</h2>
+            <div class="header-actions">
+              <button class="icon-btn" onclick="toggleNotifications()">🔔<span class="badge">3</span></button>
+              <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+              <div class="header-avatar" style="background:linear-gradient(135deg,#ef4444,#f59e0b)">AD</div>
+            </div>
+          </header>
+          <div class="dashboard-content">
+            <div class="dash-tab active" id="tab-admin-overview">
+              <div class="dash-stats-row">
+                <div class="mini-stat glass"><div class="ms-icon" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">🎓</div><div><strong>1,248</strong><span>Total Students</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">🏢</div><div><strong>85</strong><span>Companies</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon" style="background:linear-gradient(135deg,#10b981,#059669)">💼</div><div><strong>342</strong><span>Jobs</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon" style="background:linear-gradient(135deg,#f59e0b,#f97316)">📊</div><div><strong>89%</strong><span>Placement Rate</span></div></div>
+              </div>
+
+              <div class="admin-charts">
+                <div class="chart-card glass">
+                  <h3>Placement Analytics</h3>
+                  <div class="bar-chart">
+                    <div class="bar-row"><span>Jan</span><div class="bar-track"><div class="bar-fill" style="width:65%;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div></div><strong>65%</strong></div>
+                    <div class="bar-row"><span>Feb</span><div class="bar-track"><div class="bar-fill" style="width:72%;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div></div><strong>72%</strong></div>
+                    <div class="bar-row"><span>Mar</span><div class="bar-track"><div class="bar-fill" style="width:81%;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div></div><strong>81%</strong></div>
+                    <div class="bar-row"><span>Apr</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div></div><strong>78%</strong></div>
+                    <div class="bar-row"><span>May</span><div class="bar-track"><div class="bar-fill" style="width:89%;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div></div><strong>89%</strong></div>
+                    <div class="bar-row"><span>Jun</span><div class="bar-track"><div class="bar-fill" style="width:93%;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div></div><strong>93%</strong></div>
+                  </div>
+                </div>
+                <div class="chart-card glass">
+                  <h3>Top Companies</h3>
+                  <div class="donut-chart">
+                    <div class="donut" style="--p1:30;--p2:25;--p3:20;--p4:25">
+                      <div class="donut-center">85<br><small>Companies</small></div>
+                    </div>
+                    <div class="donut-legend">
+                      <div><span class="dot" style="background:#4f46e5"></span> Tech — 30%</div>
+                      <div><span class="dot" style="background:#7c3aed"></span> Finance — 25%</div>
+                      <div><span class="dot" style="background:#0ea5e9"></span> Healthcare — 20%</div>
+                      <div><span class="dot" style="background:#10b981"></span> Others — 25%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-actions-bar">
+                <button class="btn-gradient" onclick="openModal('add-job-modal')">➕ Add Job</button>
+                <button class="btn-outline" onclick="navigateDashboard('admin-dashboard','admin-jobs')">✏️ Edit Job</button>
+                <button class="btn-outline" onclick="navigateDashboard('admin-dashboard','admin-jobs')">🗑️ Delete Job</button>
+                <button class="btn-gradient" onclick="openModal('send-notif-modal')">🔔 Send Notification</button>
+              </div>
+            </div>
+<div class="dash-tab" id="tab-admin-jobs">
+              <div class="section-header" style="text-align:left">
+                <h2 class="section-title" style="font-size:1.5rem">Manage <span class="gradient-text">Jobs</span></h2>
+                <button class="btn-gradient" style="margin-top:12px" onclick="openModal('add-job-modal')">➕ Add New Job</button>
+              </div>
+              <div class="table-wrapper glass">
+                <table class="data-table" id="admin-jobs-table">
+                  <thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Salary</th><th>Status</th><th>Actions</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dash-tab" id="tab-admin-notif">
+              <div class="section-header" style="text-align:left">
+                <h2 class="section-title" style="font-size:1.5rem">Send <span class="gradient-text">Notification</span></h2>
+              </div>
+              <div class="form-card glass">
+                <form onsubmit="sendNotification(event)">
+                  <div class="form-group"><label>Notification Title</label><input type="text" placeholder="e.g. New Job Opening" required /></div>
+                  <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Type your message..." required></textarea></div>
+                  <div class="form-group"><label>Target Audience</label>
+                    <select><option>All Students</option><option>Final Year Students</option><option>Computer Science</option><option>Electronics</option><option>Mechanical</option></select>
+                  </div>
+                  <button type="submit" class="btn-gradient">Send Notification</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== COMPANY DASHBOARD ======================== -->
+    <div id="page-company-dashboard" class="page dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="company-sidebar">
+          <div class="sidebar-header">
+            <a href="#" class="nav-logo" onclick="showPage('landing');return false;"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></a>
+            <button class="sidebar-close" onclick="toggleSidebar('company-sidebar')">✕</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="sidebar-avatar" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">TG</div>
+            <div class="sidebar-user-info"><strong>TechGiant Inc.</strong><span>Company</span></div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" class="active" onclick="navigateDashboard('company-dashboard','company-overview');return false;"><span>📊</span> Overview</a>
+            <a href="#" onclick="navigateDashboard('company-dashboard','company-jobs');return false;"><span>💼</span> Posted Jobs</a>
+            <a href="#" onclick="navigateDashboard('company-dashboard','company-applicants');return false;"><span>👥</span> Applicants</a>
+            <a href="#" onclick="navigateDashboard('company-dashboard','company-profile');return false;"><span>🏢</span> Company Profile</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="toggleDarkMode();return false;"><span>🌙</span> Dark Mode</a>
+            <a href="#" onclick="logout();return false;"><span>🚪</span> Logout</a>
+          </nav>
+        </aside>
+        <div class="sidebar-overlay" onclick="toggleSidebar('company-sidebar')"></div>
+
+        <div class="dashboard-main">
+          <header class="dashboard-header">
+            <button class="menu-toggle" onclick="toggleSidebar('company-sidebar')">☰</button>
+            <h2 class="page-title">Company Dashboard</h2>
+            <div class="header-actions">
+              <button class="icon-btn" onclick="toggleNotifications()">🔔<span class="badge">5</span></button>
+              <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+              <div class="header-avatar" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">TG</div>
+            </div>
+          </header>
+          <div class="dashboard-content">
+            <div class="dash-tab active" id="tab-company-overview">
+              <div class="company-profile-card glass">
+                <div class="company-banner">
+                  <div class="company-logo-lg">TG</div>
+                </div>
+                <div class="company-details">
+                  <h2>TechGiant Inc.</h2>
+                  <p class="company-tagline">Leading technology innovation worldwide.</p>
+                  <div class="company-meta">
+                    <span>📍 San Francisco, CA</span>
+                    <span>👥 10,000+ employees</span>
+                    <span>🌐 www.techgiant.com</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-stats-row">
+                <div class="mini-stat glass"><div class="ms-icon" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">💼</div><div><strong>12</strong><span>Posted Jobs</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">👥</div><div><strong>248</strong><span>Applicants</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon" style="background:linear-gradient(135deg,#10b981,#059669)">✅</div><div><strong>34</strong><span>Interviews</span></div></div>
+                <div class="mini-stat glass"><div class="ms-icon" style="background:linear-gradient(135deg,#f59e0b,#f97316)">📊</div><div><strong>92%</strong><span>Response Rate</span></div></div>
+              </div>
+
+              <div class="admin-actions-bar">
+                <button class="btn-gradient" onclick="openModal('post-job-modal')">➕ Post Job</button>
+                <button class="btn-outline" onclick="navigateDashboard('company-dashboard','company-jobs')">✏️ Edit Jobs</button>
+                <button class="btn-outline" onclick="navigateDashboard('company-dashboard','company-applicants')">👥 View Applicants</button>
+                <button class="btn-gradient" onclick="openModal('schedule-interview-modal')">📅 Schedule Interview</button>
+              </div>
+            </div>
+
+            <div class="dash-tab" id="tab-company-jobs">
+              <div class="section-header" style="text-align:left">
+                <h2 class="section-title" style="font-size:1.5rem">Posted <span class="gradient-text">Jobs</span></h2>
+                <button class="btn-gradient" style="margin-top:12px" onclick="openModal('post-job-modal')">➕ Post New Job</button>
+              </div>
+              <div class="table-wrapper glass">
+                <table class="data-table" id="company-jobs-table">
+                  <thead><tr><th>Role</th><th>Location</th><th>Salary</th><th>Applicants</th><th>Status</th><th>Actions</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dash-tab" id="tab-company-applicants">
+              <div class="section-header" style="text-align:left">
+                <h2 class="section-title" style="font-size:1.5rem">Job <span class="gradient-text">Applicants</span></h2>
+              </div>
+              <div class="table-wrapper glass">
+                <table class="data-table" id="applicants-table">
+                  <thead><tr><th>Name</th><th>Role Applied</th><th>Match Score</th><th>Resume</th><th>Actions</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dash-tab" id="tab-company-profile">
+              <div class="section-header" style="text-align:left">
+                <h2 class="section-title" style="font-size:1.5rem">Company <span class="gradient-text">Profile</span></h2>
+              </div>
+              <div class="form-card glass">
+                <form onsubmit="updateCompanyProfile(event)">
+                  <div class="form-group"><label>Company Name</label><input type="text" value="TechGiant Inc." /></div>
+                  <div class="form-group"><label>Tagline</label><input type="text" value="Leading technology innovation worldwide." /></div>
+                  <div class="form-group"><label>Website</label><input type="url" value="https://www.techgiant.com" /></div>
+                  <div class="form-group"><label>Location</label><input type="text" value="San Francisco, CA" /></div>
+                  <div class="form-group"><label>Industry</label>
+                    <select><option>Technology</option><option>Finance</option><option>Healthcare</option><option>Education</option><option>Manufacturing</option></select>
+                  </div>
+                  <div class="form-group"><label>Description</label><textarea rows="4">We are a leading technology company building innovative solutions for the future.</textarea></div>
+                  <button type="submit" class="btn-gradient">Update Profile</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== RESUME ANALYZER ======================== -->
+    <div id="page-resume" class="page dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="resume-sidebar">
+          <div class="sidebar-header">
+            <a href="#" class="nav-logo" onclick="showPage('landing');return false;"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></a>
+            <button class="sidebar-close" onclick="toggleSidebar('resume-sidebar')">✕</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">AS</div>
+            <div class="sidebar-user-info"><strong>Alex Sharma</strong><span>Student</span></div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="showPage('student-dashboard');return false;"><span>🏠</span> Dashboard</a>
+            <a href="#" onclick="showPage('search');return false;"><span>🔍</span> Search</a>
+            <a href="#" class="active"><span>📄</span> Resume Analyzer</a>
+            <a href="#" onclick="showPage('profile');return false;"><span>👤</span> Profile</a>
+            <a href="#" onclick="showPage('settings');return false;"><span>⚙️</span> Settings</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="toggleDarkMode();return false;"><span>🌙</span> Dark Mode</a>
+            <a href="#" onclick="logout();return false;"><span>🚪</span> Logout</a>
+          </nav>
+        </aside>
+        <div class="sidebar-overlay" onclick="toggleSidebar('resume-sidebar')"></div>
+
+        <div class="dashboard-main">
+          <header class="dashboard-header">
+            <button class="menu-toggle" onclick="toggleSidebar('resume-sidebar')">☰</button>
+            <h2 class="page-title">Resume Analyzer</h2>
+            <div class="header-actions">
+              <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+              <div class="header-avatar" onclick="showPage('profile')">AS</div>
+            </div>
+          </header>
+          <div class="dashboard-content">
+            <div class="resume-upload-area glass" id="upload-area">
+              <div class="upload-icon">📄</div>
+              <h2>Upload Your Resume</h2>
+              <p>Get instant ATS score, missing skills, and AI-powered suggestions</p>
+              <div class="upload-zone" id="upload-zone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                <p>Drag & drop your resume here</p>
+                <span>or</span>
+                <button class="btn-gradient" onclick="document.getElementById('resume-file').click()">Browse Files</button>
+                <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleResumeUpload(event)" />
+                <p class="upload-hint">Supports PDF, DOC, DOCX, TXT (Max 5MB)</p>
+              </div>
+            </div>
+
+            <div class="resume-results" id="resume-results" style="display:none">
+              <div class="resume-score-card glass">
+                <h3>ATS Compatibility Score</h3>
+                <div class="score-ring" id="ats-score-ring">
+                  <div class="score-ring-inner">
+                    <span id="ats-score-value">0</span><small>%</small>
+                  </div>
+                </div>
+                <p id="ats-score-label">Analyzing...</p>
+              </div>
+              <div class="resume-score-card glass">
+                <h3>Overall Resume Score</h3>
+                <div class="score-ring" id="resume-score-ring">
+                  <div class="score-ring-inner">
+                    <span id="resume-score-value">0</span><small>%</small>
+                  </div>
+                </div>
+                <p id="resume-score-label">Analyzing...</p>
+              </div>
+              <div class="resume-details glass">
+                <h3>Analysis Breakdown</h3>
+                <div class="score-breakdown" id="score-breakdown"></div>
+              </div>
+              <div class="resume-missing glass">
+                <h3>Missing Skills</h3>
+                <div class="missing-skills" id="missing-skills"></div>
+              </div>
+              <div class="resume-suggestions glass">
+                <h3>AI Suggestions</h3>
+                <div class="suggestions-list" id="suggestions-list"></div>
+              </div>
+              <button class="btn-gradient" onclick="resetResumeAnalyzer()">Analyze Another Resume</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== SEARCH PAGE ======================== -->
+    <div id="page-search" class="page dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="search-sidebar">
+          <div class="sidebar-header">
+            <a href="#" class="nav-logo" onclick="showPage('landing');return false;"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></a>
+            <button class="sidebar-close" onclick="toggleSidebar('search-sidebar')">✕</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">AS</div>
+            <div class="sidebar-user-info"><strong>Alex Sharma</strong><span>Student</span></div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="showPage('student-dashboard');return false;"><span>🏠</span> Dashboard</a>
+            <a href="#" class="active"><span>🔍</span> Search</a>
+            <a href="#" onclick="showPage('resume');return false;"><span>📄</span> Resume Analyzer</a>
+            <a href="#" onclick="showPage('profile');return false;"><span>👤</span> Profile</a>
+            <a href="#" onclick="showPage('settings');return false;"><span>⚙️</span> Settings</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="toggleDarkMode();return false;"><span>🌙</span> Dark Mode</a>
+            <a href="#" onclick="logout();return false;"><span>🚪</span> Logout</a>
+          </nav>
+        </aside>
+        <div class="sidebar-overlay" onclick="toggleSidebar('search-sidebar')"></div>
+
+        <div class="dashboard-main">
+          <header class="dashboard-header">
+            <button class="menu-toggle" onclick="toggleSidebar('search-sidebar')">☰</button>
+            <h2 class="page-title">Search Opportunities</h2>
+            <div class="header-actions">
+              <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+              <div class="header-avatar" onclick="showPage('profile')">AS</div>
+            </div>
+          </header>
+          <div class="dashboard-content">
+            <div class="search-filters glass">
+              <div class="search-bar-main">
+                <input type="text" id="search-input" placeholder="Search by role, company, or skill..." oninput="performSearch()" />
+                <button class="btn-gradient" onclick="performSearch()">🔍 Search</button>
+              </div>
+              <div class="filter-chips" id="filter-chips">
+                <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">All</button>
+                <button class="filter-chip" data-filter="job" onclick="setFilter('job')">Jobs</button>
+                <button class="filter-chip" data-filter="internship" onclick="setFilter('internship')">Internships</button>
+                <button class="filter-chip" data-filter="hackathon" onclick="setFilter('hackathon')">Hackathons</button>
+                <button class="filter-chip" data-filter="scholarship" onclick="setFilter('scholarship')">Scholarships</button>
+                <button class="filter-chip" data-filter="research" onclick="setFilter('research')">Research Funding</button>
+              </div>
+              <div class="filter-row">
+                <select id="filter-location" onchange="performSearch()">
+                  <option value="">All Locations</option>
+                  <option>Remote</option>
+                  <option>San Francisco</option>
+                  <option>New York</option>
+                  <option>Bangalore</option>
+                  <option>London</option>
+                  <option>Tokyo</option>
+                </select>
+                <select id="filter-salary" onchange="performSearch()">
+                  <option value="">Any Salary</option>
+                  <option value="0-50000">Below $50K</option>
+                  <option value="50000-100000">$50K - $100K</option>
+                  <option value="100000-200000">$100K - $200K</option>
+                  <option value="200000-999999">$200K+</option>
+                </select>
+                <select id="filter-sort" onchange="performSearch()">
+                  <option value="match">Best Match</option>
+                  <option value="deadline">Deadline</option>
+                  <option value="salary">Highest Salary</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-results-info" id="search-results-info"></div>
+            <div class="cards-grid" id="search-results"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== PROFILE PAGE ======================== -->
+    <div id="page-profile" class="page dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="profile-sidebar">
+          <div class="sidebar-header">
+            <a href="#" class="nav-logo" onclick="showPage('landing');return false;"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></a>
+            <button class="sidebar-close" onclick="toggleSidebar('profile-sidebar')">✕</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">AS</div>
+            <div class="sidebar-user-info"><strong>Alex Sharma</strong><span>Student</span></div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="showPage('student-dashboard');return false;"><span>🏠</span> Dashboard</a>
+            <a href="#" onclick="showPage('search');return false;"><span>🔍</span> Search</a>
+            <a href="#" onclick="showPage('resume');return false;"><span>📄</span> Resume Analyzer</a>
+            <a href="#" class="active"><span>👤</span> Profile</a>
+            <a href="#" onclick="showPage('settings');return false;"><span>⚙️</span> Settings</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="toggleDarkMode();return false;"><span>🌙</span> Dark Mode</a>
+            <a href="#" onclick="logout();return false;"><span>🚪</span> Logout</a>
+          </nav>
+        </aside>
+        <div class="sidebar-overlay" onclick="toggleSidebar('profile-sidebar')"></div>
+
+        <div class="dashboard-main">
+          <header class="dashboard-header">
+            <button class="menu-toggle" onclick="toggleSidebar('profile-sidebar')">☰</button>
+            <h2 class="page-title">My Profile</h2>
+            <div class="header-actions">
+              <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+              <div class="header-avatar">AS</div>
+            </div>
+          </header>
+          <div class="dashboard-content">
+            <div class="profile-header glass">
+              <div class="profile-avatar-lg">AS</div>
+              <div class="profile-info">
+                <h1>Alex Sharma</h1>
+                <p class="profile-role">Final Year · Computer Science · IIT Delhi</p>
+                <div class="profile-stats">
+                  <div><strong>87%</strong><span>Avg Match</span></div>
+                  <div><strong>12</strong><span>Applications</span></div>
+                  <div><strong>5</strong><span>Saved</span></div>
+                  <div><strong>3</strong><span>Interviews</span></div>
+                </div>
+              </div>
+              <button class="btn-gradient" onclick="showPage('settings')">Edit Profile</button>
+            </div>
+
+            <div class="profile-grid">
+              <div class="profile-section glass">
+                <h3>Personal Information</h3>
+                <div class="info-row"><span>Full Name</span><strong>Alex Sharma</strong></div>
+                <div class="info-row"><span>Email</span><strong>alex.sharma@email.com</strong></div>
+                <div class="info-row"><span>Phone</span><strong>+91 98765 43210</strong></div>
+                <div class="info-row"><span>Location</span><strong>New Delhi, India</strong></div>
+                <div class="info-row"><span>University</span><strong>IIT Delhi</strong></div>
+                <div class="info-row"><span>Degree</span><strong>B.Tech in Computer Science</strong></div>
+                <div class="info-row"><span>Graduation</span><strong>2026</strong></div>
+              </div>
+              <div class="profile-section glass">
+                <h3>Skills</h3>
+                <div class="skills-tags">
+                  <span class="skill-tag">JavaScript</span>
+                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">React</span>
+                  <span class="skill-tag">Node.js</span>
+                  <span class="skill-tag">Machine Learning</span>
+                  <span class="skill-tag">SQL</span>
+                  <span class="skill-tag">Docker</span>
+                  <span class="skill-tag">AWS</span>
+                  <span class="skill-tag">Git</span>
+                  <span class="skill-tag">TypeScript</span>
+                </div>
+              </div>
+              <div class="profile-section glass">
+                <h3>Education</h3>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div><strong>B.Tech Computer Science</strong><p>IIT Delhi · 2022 - 2026</p><p>CGPA: 8.9/10</p></div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div><strong>Higher Secondary (PCM)</strong><p>Delhi Public School · 2020 - 2022</p><p>Score: 96.4%</p></div>
+                </div>
+              </div>
+              <div class="profile-section glass">
+                <h3>Experience</h3>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div><strong>SDE Intern</strong><p>TechGiant Inc. · Summer 2025</p><p>Built ML pipelines for recommendation systems.</p></div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div><strong>Open Source Contributor</strong><p>GitHub · 2023 - Present</p><p>Contributed to 15+ repositories.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== SETTINGS PAGE ======================== -->
+    <div id="page-settings" class="page dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="settings-sidebar">
+          <div class="sidebar-header">
+            <a href="#" class="nav-logo" onclick="showPage('landing');return false;"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></a>
+            <button class="sidebar-close" onclick="toggleSidebar('settings-sidebar')">✕</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">AS</div>
+            <div class="sidebar-user-info"><strong>Alex Sharma</strong><span>Student</span></div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="showPage('student-dashboard');return false;"><span>🏠</span> Dashboard</a>
+            <a href="#" onclick="showPage('search');return false;"><span>🔍</span> Search</a>
+            <a href="#" onclick="showPage('resume');return false;"><span>📄</span> Resume Analyzer</a>
+            <a href="#" onclick="showPage('profile');return false;"><span>👤</span> Profile</a>
+            <a href="#" class="active"><span>⚙️</span> Settings</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="toggleDarkMode();return false;"><span>🌙</span> Dark Mode</a>
+            <a href="#" onclick="logout();return false;"><span>🚪</span> Logout</a>
+          </nav>
+        </aside>
+        <div class="sidebar-overlay" onclick="toggleSidebar('settings-sidebar')"></div>
+
+        <div class="dashboard-main">
+          <header class="dashboard-header">
+            <button class="menu-toggle" onclick="toggleSidebar('settings-sidebar')">☰</button>
+            <h2 class="page-title">Settings</h2>
+            <div class="header-actions">
+              <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+              <div class="header-avatar">AS</div>
+            </div>
+          </header>
+          <div class="dashboard-content">
+            <div class="settings-grid">
+              <div class="settings-card glass">
+                <h3>👤 Account Settings</h3>
+                <form onsubmit="saveSettings(event)">
+                  <div class="form-group"><label>Full Name</label><input type="text" value="Alex Sharma" /></div>
+                  <div class="form-group"><label>Email</label><input type="email" value="alex.sharma@email.com" /></div>
+                  <div class="form-group"><label>Phone</label><input type="tel" value="+91 98765 43210" /></div>
+                  <button type="submit" class="btn-gradient">Save Changes</button>
+                </form>
+              </div>
+              <div class="settings-card glass">
+                <h3>🔒 Security</h3>
+                <form onsubmit="saveSettings(event)">
+                  <div class="form-group"><label>Current Password</label><input type="password" placeholder="••••••••" /></div>
+                  <div class="form-group"><label>New Password</label><input type="password" placeholder="••••••••" /></div>
+                  <div class="form-group"><label>Confirm Password</label><input type="password" placeholder="••••••••" /></div>
+                  <button type="submit" class="btn-gradient">Update Password</button>
+                </form>
+              </div>
+              <div class="settings-card glass">
+                <h3>🔔 Notifications</h3>
+                <div class="toggle-row"><span>New Job Matches</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Application Updates</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Hackathon Alerts</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Scholarship Notifications</span><label class="switch"><input type="checkbox" /><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Weekly Newsletter</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+                <button class="btn-gradient" style="margin-top:16px" onclick="showToast('Notification preferences saved!','success')">Save Preferences</button>
+              </div>
+              <div class="settings-card glass">
+                <h3>🎨 Appearance</h3>
+                <div class="toggle-row"><span>Dark Mode</span><label class="switch"><input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()" /><span class="slider"></span></label></div>
+                <div class="theme-options">
+                  <div class="theme-option active" onclick="setAccentColor('#4f46e5','#7c3aed',this)">🎨 <span>Blue/Purple</span></div>
+                  <div class="theme-option" onclick="setAccentColor('#0ea5e9','#2563eb',this)">🎨 <span>Ocean</span></div>
+                  <div class="theme-option" onclick="setAccentColor('#10b981','#059669',this)">🎨 <span>Forest</span></div>
+                  <div class="theme-option" onclick="setAccentColor('#f59e0b','#f97316',this)">🎨 <span>Sunset</span></div>
+                </div>
+              </div>
+              <div class="settings-card glass">
+                <h3>🎯 Career Preferences</h3>
+                <form onsubmit="saveSettings(event)">
+                  <div class="form-group"><label>Preferred Job Type</label>
+                    <select><option>Full-time</option><option>Internship</option><option>Contract</option><option>Remote</option></select>
+                  </div>
+                  <div class="form-group"><label>Preferred Location</label>
+                    <select><option>Bangalore, India</option><option>Remote</option><option>San Francisco, USA</option><option>London, UK</option></select>
+                  </div>
+                  <div class="form-group"><label>Expected Salary (Annual)</label><input type="text" value="$80,000 - $120,000" /></div>
+                  <button type="submit" class="btn-gradient">Save Preferences</button>
+                </form>
+              </div>
+              <div class="settings-card glass danger-zone">
+                <h3>⚠️ Danger Zone</h3>
+                <p>Once you delete your account, there is no going back. Please be certain.</p>
+                <button class="btn-danger" onclick="confirmDeleteAccount()">Delete My Account</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== CONTACT PAGE ======================== -->
+    <div id="page-contact" class="page dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="sidebar" id="contact-sidebar">
+          <div class="sidebar-header">
+            <a href="#" class="nav-logo" onclick="showPage('landing');return false;"><span class="logo-icon">◆</span> CareerAgent <span class="ai-badge">AI</span></a>
+            <button class="sidebar-close" onclick="toggleSidebar('contact-sidebar')">✕</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">AS</div>
+            <div class="sidebar-user-info"><strong>Alex Sharma</strong><span>Student</span></div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="showPage('student-dashboard');return false;"><span>🏠</span> Dashboard</a>
+            <a href="#" onclick="showPage('search');return false;"><span>🔍</span> Search</a>
+            <a href="#" onclick="showPage('resume');return false;"><span>📄</span> Resume Analyzer</a>
+            <a href="#" onclick="showPage('profile');return false;"><span>👤</span> Profile</a>
+            <a href="#" onclick="showPage('settings');return false;"><span>⚙️</span> Settings</a>
+            <a href="#" class="active"><span>📧</span> Contact</a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <nav class="sidebar-nav">
+            <a href="#" onclick="toggleDarkMode();return false;"><span>🌙</span> Dark Mode</a>
+            <a href="#" onclick="logout();return false;"><span>🚪</span> Logout</a>
+          </nav>
+        </aside>
+        <div class="sidebar-overlay" onclick="toggleSidebar('contact-sidebar')"></div>
+
+        <div class="dashboard-main">
+          <header class="dashboard-header">
+            <button class="menu-toggle" onclick="toggleSidebar('contact-sidebar')">☰</button>
+            <h2 class="page-title">Contact Us</h2>
+            <div class="header-actions">
+              <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+              <div class="header-avatar">AS</div>
+            </div>
+          </header>
+          <div class="dashboard-content">
+            <div class="contact-cards">
+              <div class="contact-info-card glass">
+                <div class="cic-icon">📧</div>
+                <h3>Email Us</h3><p>support@careeragent.ai</p><p>Response within 24 hours</p>
+              </div>
+              <div class="contact-info-card glass">
+                <div class="cic-icon">📞</div>
+                <h3>Call Us</h3><p>+1 (800) 555-0199</p><p>Mon-Fri 9AM - 6PM PST</p>
+              </div>
+              <div class="contact-info-card glass">
+                <div class="cic-icon">📍</div>
+                <h3>Visit Us</h3><p>500 Innovation Drive</p><p>San Francisco, CA 94107</p>
+              </div>
+            </div>
+            <div class="contact-wrapper glass" style="margin-top:24px">
+              <div class="contact-info">
+                <h2>Send us a <span class="gradient-text">Message</span></h2>
+                <p>Fill out the form and our team will get back to you shortly.</p>
+              </div>
+              <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                <input type="text" placeholder="Your Name" required />
+                <input type="email" placeholder="Your Email" required />
+                <input type="text" placeholder="Subject" required />
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="btn-gradient">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== AI CHAT WIDGET ======================== -->
+    <button class="ai-chat-fab" onclick="toggleAIChat()" title="AI Career Assistant">
+      <span class="fab-icon">🤖</span>
+      <span class="fab-pulse"></span>
+    </button>
+
+    <div id="ai-chat-window" class="ai-chat-window">
+      <div class="ai-chat-header">
+        <div class="ai-chat-title">
+          <span class="ai-avatar">🤖</span>
+          <div><strong>CareerAgent AI</strong><small>● Online</small></div>
+        </div>
+        <button class="ai-chat-close" onclick="toggleAIChat()">✕</button>
+      </div>
+      <div class="ai-chat-messages" id="ai-chat-messages">
+        <div class="ai-msg bot">
+          <div class="ai-msg-content">Hi! I'm your AI Career Assistant. How can I help you today? You can ask me about jobs, internships, resume tips, interview prep, or career guidance!</div>
+        </div>
+      </div>
+      <div class="ai-chat-quick" id="ai-quick-actions">
+        <button onclick="sendQuickMessage('recommend jobs')">💼 Recommend Jobs</button>
+        <button onclick="sendQuickMessage('recommend internships')">🎓 Recommend Internships</button>
+        <button onclick="sendQuickMessage('resume tips')">📄 Resume Tips</button>
+        <button onclick="sendQuickMessage('interview tips')">🎤 Interview Tips</button>
+        <button onclick="sendQuickMessage('career guidance')">🚀 Career Guidance</button>
+      </div>
+      <div class="ai-chat-input">
+        <input type="text" id="ai-chat-input" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendAIMessage()" />
+        <button class="btn-gradient" onclick="sendAIMessage()">➤</button>
+      </div>
+    </div>
+
+    <!-- ======================== NOTIFICATIONS PANEL ======================== -->
+    <div id="notifications-panel" class="notifications-panel">
+      <div class="notif-header">
+        <h3>Notifications</h3>
+        <button onclick="toggleNotifications()">✕</button>
+      </div>
+      <div class="notif-list" id="notif-list"></div>
+    </div>
+
+    <!-- ======================== MODALS ======================== -->
+    <!-- Add Job Modal -->
+    <div class="modal-overlay" id="add-job-modal">
+      <div class="modal glass">
+        <div class="modal-header">
+          <h3>Add New Job</h3>
+          <button class="modal-close" onclick="closeModal('add-job-modal')">✕</button>
+        </div>
+        <form onsubmit="addJob(event)">
+          <div class="modal-body">
+            <div class="form-group"><label>Job Title</label><input type="text" id="new-job-title" placeholder="e.g. Software Engineer" required /></div>
+            <div class="form-group"><label>Company</label><input type="text" id="new-job-company" placeholder="e.g. TechGiant Inc." required /></div>
+            <div class="form-group"><label>Location</label><input type="text" id="new-job-location" placeholder="e.g. San Francisco, CA" required /></div>
+            <div class="form-group"><label>Salary</label><input type="text" id="new-job-salary" placeholder="e.g. $120,000/yr" required /></div>
+            <div class="form-group"><label>Skills (comma separated)</label><input type="text" id="new-job-skills" placeholder="e.g. JavaScript, React, Node.js" required /></div>
+            <div class="form-group"><label>Deadline</label><input type="date" id="new-job-deadline" required /></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" onclick="closeModal('add-job-modal')">Cancel</button>
+            <button type="submit" class="btn-gradient">Add Job</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Post Job Modal -->
+    <div class="modal-overlay" id="post-job-modal">
+      <div class="modal glass">
+        <div class="modal-header">
+          <h3>Post New Job</h3>
+          <button class="modal-close" onclick="closeModal('post-job-modal')">✕</button>
+        </div>
+        <form onsubmit="postJob(event)">
+          <div class="modal-body">
+            <div class="form-group"><label>Job Title</label><input type="text" placeholder="e.g. Senior Developer" required /></div>
+            <div class="form-group"><label>Location</label><input type="text" placeholder="e.g. Remote" required /></div>
+            <div class="form-group"><label>Salary</label><input type="text" placeholder="e.g. $150,000/yr" required /></div>
+            <div class="form-group"><label>Job Type</label><select><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></div>
+            <div class="form-group"><label>Required Skills</label><input type="text" placeholder="e.g. Python, AWS, Docker" required /></div>
+            <div class="form-group"><label>Description</label><textarea rows="3" placeholder="Job description..."></textarea></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" onclick="closeModal('post-job-modal')">Cancel</button>
+            <button type="submit" class="btn-gradient">Post Job</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Send Notification Modal -->
+    <div class="modal-overlay" id="send-notif-modal">
+      <div class="modal glass">
+        <div class="modal-header">
+          <h3>Send Notification</h3>
+          <button class="modal-close" onclick="closeModal('send-notif-modal')">✕</button>
+        </div>
+        <form onsubmit="sendNotification(event)">
+          <div class="modal-body">
+            <div class="form-group"><label>Title</label><input type="text" placeholder="Notification title" required /></div>
+            <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Type your message..." required></textarea></div>
+            <div class="form-group"><label>Target</label><select><option>All Students</option><option>Final Year</option><option>Computer Science</option></select></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" onclick="closeModal('send-notif-modal')">Cancel</button>
+            <button type="submit" class="btn-gradient">Send</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Schedule Interview Modal -->
+    <div class="modal-overlay" id="schedule-interview-modal">
+      <div class="modal glass">
+        <div class="modal-header">
+          <h3>Schedule Interview</h3>
+          <button class="modal-close" onclick="closeModal('schedule-interview-modal')">✕</button>
+        </div>
+        <form onsubmit="scheduleInterview(event)">
+          <div class="modal-body">
+            <div class="form-group"><label>Candidate Name</label><input type="text" placeholder="e.g. Alex Sharma" required /></div>
+            <div class="form-group"><label>Position</label><input type="text" placeholder="e.g. Software Engineer" required /></div>
+            <div class="form-group"><label>Date</label><input type="date" required /></div>
+            <div class="form-group"><label>Time</label><input type="time" required /></div>
+            <div class="form-group"><label>Mode</label><select><option>Video Call</option><option>Phone Call</option><option>In-Person</option></select></div>
+            <div class="form-group"><label>Notes</label><textarea rows="3" placeholder="Additional notes..."></textarea></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" onclick="closeModal('schedule-interview-modal')">Cancel</button>
+            <button type="submit" class="btn-gradient">Schedule</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+      <div class="modal glass" style="max-width:400px">
+        <div class="modal-header">
+          <h3 id="confirm-title">Confirm</h3>
+          <button class="modal-close" onclick="closeModal('confirm-modal')">✕</button>
+        </div>
+        <div class="modal-body"><p id="confirm-message">Are you sure?</p></div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" onclick="closeModal('confirm-modal')">Cancel</button>
+          <button type="button" class="btn-danger" id="confirm-ok-btn">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
+
